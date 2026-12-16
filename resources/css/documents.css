@@ -1,0 +1,1420 @@
+
+/* =========================================
+   Document Management
+========================================= */
+
+.doc-page {
+    --doc-primary: #155dfb;
+    --doc-primary-hover: #124bd1;
+    --doc-card-bg: #ffffff;
+    --doc-input-bg: #ffffff;
+    --doc-soft-bg: #f8fafc;
+    --doc-hover-bg: #f1f5f9;
+    --doc-text: #142345;
+    --doc-muted: #64748b;
+    --doc-border: #dce4ef;
+    --doc-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+
+    --doc-success: #15803d;
+    --doc-success-bg: #dcfce7;
+    --doc-danger: #dc2626;
+    --doc-danger-bg: #fee2e2;
+    --doc-warning: #b45309;
+    --doc-warning-bg: #fef3c7;
+    --doc-info: #2563eb;
+    --doc-info-bg: #eaf1ff;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+    color: var(--doc-text);
+}
+
+/* =========================================
+   Dark Mode
+========================================= */
+
+html[data-theme="dark"] .doc-page {
+    --doc-primary: #3b82f6;
+    --doc-primary-hover: #2563eb;
+    --doc-card-bg: #1e293b;
+    --doc-input-bg: #0f172a;
+    --doc-soft-bg: #0f172a;
+    --doc-hover-bg: #263449;
+    --doc-text: #f1f5f9;
+    --doc-muted: #94a3b8;
+    --doc-border: #334155;
+    --doc-shadow: none;
+
+    --doc-success: #86efac;
+    --doc-success-bg: rgba(34, 197, 94, 0.15);
+    --doc-danger: #f87171;
+    --doc-danger-bg: rgba(239, 68, 68, 0.15);
+    --doc-warning: #fbbf24;
+    --doc-warning-bg: rgba(245, 158, 11, 0.15);
+    --doc-info: #93c5fd;
+    --doc-info-bg: rgba(59, 130, 246, 0.15);
+}
+
+.doc-page *,
+.doc-page *::before,
+.doc-page *::after {
+    box-sizing: border-box;
+}
+
+.doc-page [hidden] {
+    display: none !important;
+}
+
+.doc-page h2,
+.doc-page h3,
+.doc-page h4,
+.doc-page p {
+    margin: 0;
+}
+
+.doc-page button,
+.doc-page input,
+.doc-page select {
+    font-family: inherit;
+}
+
+/* =========================================
+   Page Heading
+========================================= */
+
+.doc-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.doc-heading h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--doc-text);
+    margin-bottom: 6px;
+}
+
+.doc-heading p {
+    font-size: 14px;
+    color: var(--doc-muted);
+    line-height: 1.7;
+}
+
+/* =========================================
+   Buttons
+========================================= */
+
+.doc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s,
+                border-color 0.2s,
+                color 0.2s;
+}
+
+.doc-btn-primary {
+    background: var(--doc-primary);
+    color: #ffffff;
+}
+
+.doc-btn-primary:hover {
+    background: var(--doc-primary-hover);
+    color: #ffffff;
+}
+
+.doc-btn-secondary {
+    background: var(--doc-card-bg);
+    color: var(--doc-text);
+    border-color: var(--doc-border);
+}
+
+.doc-btn-secondary:hover {
+    background: var(--doc-hover-bg);
+}
+
+.doc-btn-danger {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.doc-btn-danger:hover {
+    background: #b91c1c;
+    color: #ffffff;
+}
+
+.doc-page button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.doc-page :focus-visible {
+    outline: 3px solid var(--doc-primary);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Back Link
+========================================= */
+
+.doc-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    color: var(--doc-info);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.doc-back-link:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   Alert Messages
+========================================= */
+
+.doc-alert {
+    padding: 14px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.doc-alert-success {
+    color: var(--doc-success);
+    background: var(--doc-success-bg);
+    border-color: var(--doc-success);
+}
+
+.doc-alert-error {
+    color: var(--doc-danger);
+    background: var(--doc-danger-bg);
+    border-color: var(--doc-danger);
+}
+
+.doc-alert-info {
+    color: var(--doc-info);
+    background: var(--doc-info-bg);
+    border-color: var(--doc-info);
+}
+
+.doc-alert ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+/* =========================================
+   Statistics Cards
+========================================= */
+
+.doc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.doc-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    min-height: 112px;
+    padding: 20px;
+    background: var(--doc-card-bg);
+    border: 1px solid var(--doc-border);
+    border-radius: 14px;
+    box-shadow: var(--doc-shadow);
+}
+
+.doc-stat-card p {
+    font-size: 12px;
+    color: var(--doc-muted);
+    margin-bottom: 6px;
+}
+
+.doc-stat-card h3 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--doc-text);
+}
+
+.doc-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 12px;
+}
+
+.doc-icon-blue {
+    color: var(--doc-info);
+    background: var(--doc-info-bg);
+}
+
+.doc-icon-green {
+    color: var(--doc-success);
+    background: var(--doc-success-bg);
+}
+
+.doc-icon-orange {
+    color: var(--doc-warning);
+    background: var(--doc-warning-bg);
+}
+
+.doc-icon-red {
+    color: var(--doc-danger);
+    background: var(--doc-danger-bg);
+}
+
+/* =========================================
+   General Cards
+========================================= */
+
+.doc-card {
+    min-width: 0;
+    padding: 26px;
+    background: var(--doc-card-bg);
+    border: 1px solid var(--doc-border);
+    border-radius: 14px;
+    box-shadow: var(--doc-shadow);
+}
+
+.doc-card-header {
+    margin-bottom: 24px;
+}
+
+.doc-card-header h3 {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--doc-text);
+    margin-bottom: 6px;
+}
+
+.doc-card-header p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--doc-muted);
+}
+
+.doc-card-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* =========================================
+   Search and Filters
+========================================= */
+
+.doc-filter-form {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--doc-border);
+}
+
+.doc-search,
+.doc-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.doc-search label,
+.doc-form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--doc-text);
+}
+
+.doc-search input,
+.doc-form-group input,
+.doc-form-group select {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    background: var(--doc-input-bg);
+    color: var(--doc-text);
+    border: 1px solid var(--doc-border);
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.doc-search input::placeholder {
+    color: var(--doc-muted);
+}
+
+.doc-search input:focus,
+.doc-form-group input:focus,
+.doc-form-group select:focus {
+    border-color: var(--doc-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.doc-form-group select {
+    cursor: pointer;
+}
+
+.doc-filter-grid,
+.doc-date-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.doc-form-group input[type="date"] {
+    cursor: pointer;
+}
+
+html[data-theme="dark"]
+.doc-form-group input[type="date"] {
+    color-scheme: dark;
+}
+
+.doc-date-filter-hint {
+    margin-top: 10px !important;
+    font-size: 12px;
+    color: var(--doc-muted);
+}
+
+.doc-date-error {
+    font-size: 12px;
+    color: var(--doc-danger);
+}
+
+.doc-filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* =========================================
+   Results and Loading
+========================================= */
+
+.doc-results-section {
+    position: relative;
+    margin-top: 24px;
+}
+
+.doc-results[aria-busy="true"] {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+#doc-ajax-error {
+    margin-top: 20px;
+}
+
+.doc-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    color: var(--doc-muted);
+    font-size: 13px;
+}
+
+.doc-loading-spinner {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border: 3px solid var(--doc-border);
+    border-top-color: var(--doc-primary);
+    border-radius: 50%;
+    animation: doc-spin 0.8s linear infinite;
+}
+
+@keyframes doc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   Document Table
+========================================= */
+
+.doc-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.doc-table th {
+    padding: 15px 16px;
+    background: var(--doc-soft-bg);
+    color: var(--doc-muted);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--doc-border);
+}
+
+.doc-table th:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.doc-table th:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.doc-table td {
+    padding: 18px 16px;
+    color: var(--doc-text);
+    vertical-align: middle;
+    border-bottom: 1px solid var(--doc-border);
+}
+
+.doc-table tbody tr:hover {
+    background: var(--doc-soft-bg);
+}
+
+.doc-table td:not(:first-child) {
+    white-space: nowrap;
+}
+
+/* =========================================
+   File Information
+========================================= */
+
+.doc-file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+}
+
+.doc-file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+.doc-file-pdf {
+    background: var(--doc-danger-bg);
+    color: var(--doc-danger);
+}
+
+.doc-file-docx {
+    background: var(--doc-info-bg);
+    color: var(--doc-info);
+}
+
+.doc-file-txt {
+    background: var(--doc-hover-bg);
+    color: var(--doc-muted);
+}
+
+.doc-file-name {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.doc-file-name strong {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.doc-file-name small {
+    font-size: 11px;
+    color: var(--doc-muted);
+}
+
+/* =========================================
+   File Type and Status Badges
+========================================= */
+
+.doc-type-badge,
+.doc-status-badge,
+.doc-knowledge-status,
+.doc-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.doc-type-pdf,
+.doc-status-failed {
+    color: var(--doc-danger);
+    background: var(--doc-danger-bg);
+}
+
+.doc-type-docx,
+.doc-status-processing {
+    color: var(--doc-info);
+    background: var(--doc-info-bg);
+}
+
+.doc-type-txt,
+.doc-knowledge-draft,
+.doc-count-badge {
+    color: var(--doc-muted);
+    background: var(--doc-hover-bg);
+}
+
+.doc-status-completed,
+.doc-knowledge-published {
+    color: var(--doc-success);
+    background: var(--doc-success-bg);
+}
+
+.doc-status-pending {
+    color: var(--doc-warning);
+    background: var(--doc-warning-bg);
+}
+
+.doc-upload-date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.doc-upload-date small {
+    font-size: 11px;
+    color: var(--doc-muted);
+}
+
+/* =========================================
+   Table Action Buttons
+========================================= */
+
+.doc-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.doc-table-actions form,
+.doc-detail-actions form {
+    margin: 0;
+}
+
+.doc-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s,
+                border-color 0.2s;
+}
+
+.doc-action-view {
+    color: var(--doc-info);
+    background: var(--doc-info-bg);
+}
+
+.doc-action-download {
+    color: var(--doc-muted);
+    background: var(--doc-hover-bg);
+}
+
+.doc-action-delete {
+    color: var(--doc-danger);
+    background: var(--doc-danger-bg);
+}
+
+.doc-action-view:hover {
+    border-color: var(--doc-info);
+}
+
+.doc-action-download:hover {
+    border-color: var(--doc-muted);
+}
+
+.doc-action-delete:hover {
+    border-color: var(--doc-danger);
+}
+
+/* =========================================
+   Empty State
+========================================= */
+
+.doc-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 220px;
+    padding: 36px 20px;
+    text-align: center;
+}
+
+.doc-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    color: var(--doc-muted);
+    background: var(--doc-hover-bg);
+}
+
+.doc-empty-state h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--doc-text);
+}
+
+.doc-empty-state p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--doc-muted);
+    white-space: normal;
+}
+
+.doc-empty-state .doc-btn {
+    margin-top: 5px;
+}
+
+/* =========================================
+   Pagination
+========================================= */
+
+.doc-pagination-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 16px;
+    padding-top: 24px;
+}
+
+.doc-pagination-info {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    color: var(--doc-muted);
+}
+
+.doc-pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.doc-pagination {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.doc-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--doc-border);
+    border-radius: 8px;
+    background: var(--doc-card-bg);
+    color: var(--doc-text);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+}
+
+a.doc-page-btn:hover {
+    color: var(--doc-info);
+    background: var(--doc-info-bg);
+    border-color: var(--doc-primary);
+}
+
+.doc-page-btn.active {
+    color: #ffffff;
+    background: var(--doc-primary);
+    border-color: var(--doc-primary);
+}
+
+.doc-page-btn.disabled {
+    color: var(--doc-muted);
+    background: var(--doc-soft-bg);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   Upload Document Page
+========================================= */
+
+.doc-upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.doc-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 290px;
+    padding: 36px 24px;
+    border: 2px dashed var(--doc-border);
+    border-radius: 14px;
+    background: var(--doc-soft-bg);
+    text-align: center;
+    transition: background 0.2s,
+                border-color 0.2s;
+}
+
+.doc-upload-area:hover,
+.doc-upload-area.dragover,
+.doc-upload-area.is-dragover {
+    border-color: var(--doc-primary);
+    background: var(--doc-info-bg);
+}
+
+.doc-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--doc-info-bg);
+    color: var(--doc-info);
+}
+
+.doc-upload-area h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.doc-upload-area p {
+    font-size: 13px;
+    color: var(--doc-muted);
+}
+
+.doc-file-input-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doc-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.doc-file-input:focus-visible + .doc-browse-btn {
+    outline: 3px solid var(--doc-primary);
+    outline-offset: 4px;
+}
+
+.doc-upload-limit {
+    font-size: 12px;
+    color: var(--doc-muted);
+}
+
+/* =========================================
+   Selected File Preview
+========================================= */
+
+.doc-selected-file {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--doc-border);
+    border-radius: 10px;
+    background: var(--doc-soft-bg);
+}
+
+.doc-selected-file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    color: var(--doc-info);
+    background: var(--doc-info-bg);
+    border-radius: 10px;
+}
+
+.doc-selected-file-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.doc-selected-file-info strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.doc-selected-file-info small {
+    font-size: 12px;
+    color: var(--doc-muted);
+}
+
+.doc-remove-file {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--doc-danger-bg);
+    color: var(--doc-danger);
+    cursor: pointer;
+}
+
+/* =========================================
+   Supported File Formats
+========================================= */
+
+.doc-supported-section h4 {
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.doc-supported-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.doc-format-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px 14px;
+    border: 1px solid var(--doc-border);
+    border-radius: 12px;
+    background: var(--doc-card-bg);
+    text-align: center;
+}
+
+.doc-format-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+}
+
+.doc-format-card strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.doc-format-card small {
+    font-size: 12px;
+    color: var(--doc-muted);
+}
+
+/* =========================================
+   Processing Information
+========================================= */
+
+.doc-processing-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    background: var(--doc-info-bg);
+    color: var(--doc-info);
+    border-radius: 10px;
+}
+
+.doc-processing-info-icon {
+    flex-shrink: 0;
+}
+
+.doc-processing-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.doc-processing-info p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 4px;
+}
+
+.doc-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--doc-border);
+}
+
+.doc-upload-progress {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: var(--doc-info-bg);
+    color: var(--doc-info);
+    border-radius: 10px;
+}
+
+.doc-upload-progress strong {
+    font-size: 14px;
+}
+
+.doc-upload-progress p {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   Document Details Page
+========================================= */
+
+.doc-detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.doc-detail-file {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.doc-detail-file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    border-radius: 16px;
+}
+
+.doc-detail-file-title {
+    min-width: 0;
+}
+
+.doc-detail-file-title h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.doc-detail-file-title p {
+    color: var(--doc-muted);
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.doc-detail-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* =========================================
+   Document Information
+========================================= */
+
+.doc-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.doc-information-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--doc-border);
+    border-radius: 10px;
+    background: var(--doc-soft-bg);
+}
+
+.doc-information-item > span {
+    color: var(--doc-muted);
+    font-size: 12px;
+}
+
+.doc-information-item strong {
+    color: var(--doc-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Processing Error
+========================================= */
+
+.doc-error-card {
+    border-color: var(--doc-danger);
+}
+
+.doc-processing-error {
+    padding: 18px;
+    background: var(--doc-danger-bg);
+    color: var(--doc-danger);
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.doc-error-hint {
+    margin-top: 14px !important;
+    color: var(--doc-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   Extracted Text
+========================================= */
+
+.doc-text-statistics {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--doc-muted);
+    font-size: 12px;
+}
+
+.doc-extracted-text {
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 22px;
+    background: var(--doc-soft-bg);
+    color: var(--doc-text);
+    border: 1px solid var(--doc-border);
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 4;
+}
+
+.doc-detail-card .doc-alert {
+    margin-bottom: 16px;
+}
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 1500px) {
+    .doc-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .doc-page {
+        gap: 18px;
+    }
+
+    .doc-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .doc-heading h2 {
+        font-size: 22px;
+    }
+
+    .doc-card {
+        padding: 20px;
+    }
+
+    .doc-stat-card {
+        padding: 16px;
+        min-height: 100px;
+    }
+
+    .doc-filter-grid,
+    .doc-date-filter-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .doc-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .doc-detail-file-title h2 {
+        font-size: 21px;
+    }
+
+    .doc-upload-area {
+        min-height: 250px;
+        padding: 28px 16px;
+    }
+
+    .doc-extracted-text {
+        padding: 16px;
+        max-height: 400px;
+    }
+}
+
+@media (max-width: 600px) {
+    .doc-pagination-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .doc-pagination-controls {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .doc-supported-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .doc-card-header-actions {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .doc-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .doc-form-actions .doc-btn {
+        flex: 1;
+    }
+}
+
+@media (max-width: 420px) {
+    .doc-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .doc-card {
+        padding: 16px;
+    }
+
+    .doc-detail-file-icon {
+        width: 58px;
+        height: 58px;
+    }
+
+    .doc-detail-file {
+        gap: 12px;
+    }
+
+    .doc-detail-actions .doc-btn {
+        font-size: 12px;
+        padding: 10px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .doc-page *,
+    .doc-page *::before,
+    .doc-page *::after {
+        transition: none;
+    }
+
+    .doc-loading-spinner {
+        animation: none;
+    }
+}
+
+/* Hidden document elements */
+.doc-selected-file[hidden],
+.doc-alert[hidden],
+.doc-loading[hidden],
+.doc-upload-progress[hidden] {
+    display: none !important;
+}
+
+/* Disabled upload button */
+.doc-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   Upload Processing State
+========================================= */
+
+.doc-upload-area.is-uploading {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.doc-upload-area.is-uploading .doc-browse-btn {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.doc-remove-file:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.doc-upload-progress[hidden] {
+    display: none !important;
+}
+
+.doc-upload-progress:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.doc-upload-progress .doc-loading-spinner {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(37, 99, 235, 0.2);
+    border-top-color: var(--doc-primary, #2563eb);
+    border-radius: 50%;
+    animation: doc-upload-spin 0.8s linear infinite;
+}
+
+@keyframes doc-upload-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   Copy Extracted Text
+========================================= */
+
+#doc-copy-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+/* Copy Success State */
+
+#doc-copy-text.is-copied {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #15803d;
+}
+
+/* Dark Mode */
+
+html[data-theme="dark"] #doc-copy-text.is-copied {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #4ade80;
+}
+
+/* Preserve Extracted Text Formatting */
+
+#doc-extracted-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
